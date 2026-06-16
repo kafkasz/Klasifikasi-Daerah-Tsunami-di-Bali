@@ -25,13 +25,32 @@ namespace KlasifikasiDaerahTsunami
                 apiKey = Environment.GetEnvironmentVariable("GEMINI_API_KEY");
             }
 
+            // Coba baca dari file apikey.txt di Resources/Raw jika ada
+            if (string.IsNullOrWhiteSpace(apiKey) || apiKey == "MASUKKAN_API_KEY_DI_SINI")
+            {
+                try
+                {
+                    using var stream = await Microsoft.Maui.Storage.FileSystem.OpenAppPackageFileAsync("apikey.txt");
+                    using var reader = new System.IO.StreamReader(stream);
+                    string fileKey = (await reader.ReadToEndAsync())?.Trim() ?? "";
+                    if (!string.IsNullOrWhiteSpace(fileKey))
+                    {
+                        apiKey = fileKey;
+                    }
+                }
+                catch
+                {
+                    // Abaikan jika file tidak ditemukan
+                }
+            }
+
             if (string.IsNullOrWhiteSpace(apiKey))
             {
                 apiKey = API_KEY;
             }
 
             if (string.IsNullOrWhiteSpace(apiKey) || 
-                apiKey == "MASUKKAN_API_KEY" || 
+                apiKey == "MASUKKAN_API_KEY_DI_SINI" || 
                 apiKey.StartsWith("MASUKKAN_API_KEY"))
             {
                 return null;

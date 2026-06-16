@@ -73,3 +73,7 @@ crash_*.log
 # -------- Rider --------
 .idea/
 *.sln.iml
+
+# -------- Config / Secrets --------
+**/Resources/Raw/apikey.txt
+
