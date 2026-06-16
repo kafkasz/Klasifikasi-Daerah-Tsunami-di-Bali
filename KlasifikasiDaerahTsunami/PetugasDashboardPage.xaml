@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KlasifikasiDaerahTsunami.PetugasDashboardPage"
+             BackgroundColor="#EEF2F7"
+             Title="Dashboard Petugas">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <!-- TOP HEADER BAR                                         -->
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <Frame Grid.Row="0" BackgroundColor="#0D2137" CornerRadius="0" HasShadow="False" BorderColor="Transparent" Padding="24,14">
+            <Grid ColumnDefinitions="*,Auto">
+                <!-- Brand Title -->
+                <HorizontalStackLayout Grid.Column="0" Spacing="10" VerticalOptions="Center">
+                    <Label Text="🌊" FontSize="24" VerticalOptions="Center"/>
+                    <VerticalStackLayout Spacing="0" VerticalOptions="Center">
+                        <Label Text="Tsunami Risk System" FontSize="15" FontAttributes="Bold" TextColor="White" CharacterSpacing="0.5"/>
+                        <Label Text="Dashboard Petugas — Manajemen &amp; Klasifikasi Risiko Tsunami Bali" FontSize="11" TextColor="#94A3B8"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+
+                <!-- DateTime & Logout -->
+                <HorizontalStackLayout Grid.Column="1" Spacing="18" VerticalOptions="Center">
+                    <Label x:Name="LabelTanggal"
+                           Text="--"
+                           TextColor="#94A3B8"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center"/>
+                    <BoxView Color="#1E3A5F" WidthRequest="1" HeightRequest="20" VerticalOptions="Center"/>
+                    <Button Text="🚪  Logout"
+                            BackgroundColor="#DC2626"
+                            TextColor="White"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            CornerRadius="8"
+                            HeightRequest="36"
+                            WidthRequest="95"
+                            Clicked="OnLogoutClicked"/>
+                </HorizontalStackLayout>
+            </Grid>
+        </Frame>
+
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <!-- KONTEN UTAMA                                           -->
+        <!-- ═══════════════════════════════════════════════════════ -->
+        <ScrollView Grid.Row="1" BackgroundColor="#EEF2F7">
+            <VerticalStackLayout Padding="24,20" Spacing="16">
+
+                <!-- ── Stat Cards ── -->
+                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="12">
+
+                    <!-- AMAN -->
+                    <Frame Grid.Column="0" BackgroundColor="White" CornerRadius="14"
+                           Padding="16,14" HasShadow="False" BorderColor="#E2E8F0">
+                        <VerticalStackLayout Spacing="6">
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="✅" FontSize="20"/>
+                                <Label Text="AMAN" FontSize="11" FontAttributes="Bold"
+                                       TextColor="#166534" VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                            <Label x:Name="LabelAmanCount" Text="0"
+                                   FontSize="32" FontAttributes="Bold" TextColor="#166534"/>
+                            <Label Text="Daerah" FontSize="11" TextColor="#94A3B8"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- WASPADA -->
+                    <Frame Grid.Column="1" BackgroundColor="White" CornerRadius="14"
+                           Padding="16,14" HasShadow="False" BorderColor="#E2E8F0">
+                        <VerticalStackLayout Spacing="6">
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="⚡" FontSize="20"/>
+                                <Label Text="WASPADA" FontSize="11" FontAttributes="Bold"
+                                       TextColor="#D97706" VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                            <Label x:Name="LabelWaspadaCount" Text="0"
+                                   FontSize="32" FontAttributes="Bold" TextColor="#D97706"/>
+                            <Label Text="Daerah" FontSize="11" TextColor="#94A3B8"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- SIAGA -->
+                    <Frame Grid.Column="2" BackgroundColor="White" CornerRadius="14"
+                           Padding="16,14" HasShadow="False" BorderColor="#E2E8F0">
+                        <VerticalStackLayout Spacing="6">
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="🔔" FontSize="20"/>
+                                <Label Text="SIAGA" FontSize="11" FontAttributes="Bold"
+                                       TextColor="#EA580C" VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                            <Label x:Name="LabelSiagaCount" Text="0"
+                                   FontSize="32" FontAttributes="Bold" TextColor="#EA580C"/>
+                            <Label Text="Daerah" FontSize="11" TextColor="#94A3B8"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- BAHAYA -->
+                    <Frame Grid.Column="3" BackgroundColor="White" CornerRadius="14"
+                           Padding="16,14" HasShadow="False" BorderColor="#E2E8F0">
+                        <VerticalStackLayout Spacing="6">
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="🚨" FontSize="20"/>
+                                <Label Text="BAHAYA" FontSize="11" FontAttributes="Bold"
+                                       TextColor="#DC2626" VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                            <Label x:Name="LabelBahayaCount" Text="0"
+                                   FontSize="32" FontAttributes="Bold" TextColor="#DC2626"/>
+                            <Label Text="Daerah" FontSize="11" TextColor="#94A3B8"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <!-- ── Two-column Main Content ── -->
+                <Grid ColumnDefinitions="0.55*,0.45*" ColumnSpacing="14">
+
+                    <!-- LEFT COLUMN -->
+                    <VerticalStackLayout Grid.Column="0" Spacing="14">
+
+                        <!-- CEK RISIKO KECAMATAN AI -->
+                        <Frame BackgroundColor="White" CornerRadius="14" Padding="18"
+                               HasShadow="False" BorderColor="#E2E8F0">
+                            <VerticalStackLayout Spacing="12">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="🤖" FontSize="18" VerticalOptions="Center"/>
+                                    <Label Text="Cek Risiko Kecamatan (AI)"
+                                           FontSize="16" FontAttributes="Bold" TextColor="#0D2137"
+                                           VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <Frame Grid.Column="0" BackgroundColor="#F1F5F9" CornerRadius="10"
+                                           Padding="12,10" HasShadow="False" BorderColor="#E2E8F0">
+                                        <Entry x:Name="EntryDaerah"
+                                               Placeholder="KECAMATAN INPUT"
+                                               PlaceholderColor="#94A3B8"
+                                               TextColor="#0F172A"
+                                               BackgroundColor="Transparent"/>
+                                    </Frame>
+                                    <Button Grid.Column="1" Text="CEK"
+                                            BackgroundColor="#1565C0" TextColor="White"
+                                            FontAttributes="Bold" FontSize="14"
+                                            CornerRadius="10" WidthRequest="70" HeightRequest="46"
+                                            Clicked="OnCheckRiskClicked"/>
+                                </Grid>
+
+                                <!-- Result Panel -->
+                                <Frame x:Name="FrameResultStatus" BackgroundColor="#F8FAFC"
+                                       CornerRadius="12" Padding="14" HasShadow="False"
+                                       BorderColor="#E2E8F0">
+                                    <VerticalStackLayout Spacing="10">
+                                        <HorizontalStackLayout Spacing="10">
+                                            <Label Text="Hasil Klasifikasi:" FontSize="12"
+                                                   TextColor="#64748B" VerticalOptions="Center"/>
+                                            <Frame x:Name="FrameBadge" CornerRadius="6"
+                                                   Padding="8,3" BackgroundColor="#E2E8F0"
+                                                   HasShadow="False" BorderColor="Transparent">
+                                                <Label x:Name="LabelResultStatus"
+                                                       Text="MENUNGGU INPUT"
+                                                       FontSize="11" FontAttributes="Bold"
+                                                       TextColor="#475569"/>
+                                            </Frame>
+                                        </HorizontalStackLayout>
+
+                                        <VerticalStackLayout Spacing="4">
+                                            <HorizontalStackLayout>
+                                                <Label Text="Skor Kerentanan (ANN): "
+                                                       FontSize="12" TextColor="#334155" FontAttributes="Bold"/>
+                                                <Label x:Name="LabelResultScore" Text="—"
+                                                       FontSize="12" TextColor="#1565C0" FontAttributes="Bold"/>
+                                            </HorizontalStackLayout>
+                                            <ProgressBar x:Name="ProgressRisk" Progress="0"
+                                                         ProgressColor="#1565C0" HeightRequest="6"/>
+                                        </VerticalStackLayout>
+
+                                        <VerticalStackLayout Spacing="4">
+                                            <Label Text="Derajat Keanggotaan Fuzzy:" FontSize="11"
+                                                   TextColor="#64748B" FontAttributes="Bold"/>
+                                            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="4">
+                                                <Label x:Name="LabelMuAman" Text="Aman: 0.0"
+                                                       FontSize="10" TextColor="#166534" HorizontalOptions="Center"/>
+                                                <Label x:Name="LabelMuWaspada" Grid.Column="1"
+                                                       Text="Waspada: 0.0" FontSize="10"
+                                                       TextColor="#D97706" HorizontalOptions="Center"/>
+                                                <Label x:Name="LabelMuSiaga" Grid.Column="2"
+                                                       Text="Siaga: 0.0" FontSize="10"
+                                                       TextColor="#EA580C" HorizontalOptions="Center"/>
+                                                <Label x:Name="LabelMuBahaya" Grid.Column="3"
+                                                       Text="Bahaya: 0.0" FontSize="10"
+                                                       TextColor="#DC2626" HorizontalOptions="Center"/>
+                                            </Grid>
+                                        </VerticalStackLayout>
+
+                                        <Label x:Name="LabelDetailParams" Text=""
+                                               FontSize="11" TextColor="#64748B" FontAttributes="Italic"/>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <!-- INPUT / UPDATE DATA KECAMATAN -->
+                        <Frame BackgroundColor="White" CornerRadius="14" Padding="18"
+                               HasShadow="False" BorderColor="#E2E8F0">
+                            <VerticalStackLayout Spacing="10">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="✏️" FontSize="16" VerticalOptions="Center"/>
+                                    <Label Text="Input / Update Data Kecamatan"
+                                           FontSize="15" FontAttributes="Bold"
+                                           TextColor="#0D2137" VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                    <Frame Grid.Column="0" BackgroundColor="#F1F5F9" CornerRadius="9"
+                                           Padding="12,8" HasShadow="False" BorderColor="#E2E8F0">
+                                        <Entry x:Name="EntryKabupaten"
+                                               Placeholder="Nama daerah (Kab/kota)"
+                                               PlaceholderColor="#94A3B8" TextColor="#0F172A"
+                                               BackgroundColor="Transparent" FontSize="12"/>
+                                    </Frame>
+                                    <Frame Grid.Column="1" BackgroundColor="#F1F5F9" CornerRadius="9"
+                                           Padding="12,8" HasShadow="False" BorderColor="#E2E8F0">
+                                        <Entry x:Name="EntryNamaBaru"
+                                               Placeholder="Nama kecamatan (kota)"
+                                               PlaceholderColor="#94A3B8" TextColor="#0F172A"
+                                               BackgroundColor="Transparent" FontSize="12"/>
+                                    </Frame>
+                                </Grid>
+
+                                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                                    <Frame Grid.Column="0" BackgroundColor="#F1F5F9" CornerRadius="9"
+                                           Padding="12,8" HasShadow="False" BorderColor="#E2E8F0">
+                                        <Entry x:Name="EntryJarak"
+                                               Placeholder="Jarak pantai (km)"
+                                               Keyboard="Numeric"
+                                               PlaceholderColor="#94A3B8" TextColor="#0F172A"
+                                               BackgroundColor="Transparent" FontSize="12"/>
+                                    </Frame>
+                                    <Frame Grid.Column="1" BackgroundColor="#F1F5F9" CornerRadius="9"
+                                           Padding="12,8" HasShadow="False" BorderColor="#E2E8F0">
+                                        <Entry x:Name="EntryTinggi"
+                                               Placeholder="Ketinggian (mdpl)"
+                                               Keyboard="Numeric"
+                                               PlaceholderColor="#94A3B8" TextColor="#0F172A"
+                                               BackgroundColor="Transparent" FontSize="12"/>
+                                    </Frame>
+                                    <Frame Grid.Column="2" BackgroundColor="#F1F5F9" CornerRadius="9"
+                                           Padding="12,8" HasShadow="False" BorderColor="#E2E8F0">
+                                        <Entry x:Name="EntryKepadatan"
+                                               Placeholder="Kepadatan (jiwa/km²)"
+                                               Keyboard="Numeric"
+                                               PlaceholderColor="#94A3B8" TextColor="#0F172A"
+                                               BackgroundColor="Transparent" FontSize="12"/>
+                                    </Frame>
+                                </Grid>
+
+                                <Frame BackgroundColor="#F1F5F9" CornerRadius="9"
+                                       Padding="12,6" HasShadow="False" BorderColor="#E2E8F0">
+                                    <Picker x:Name="PickerEvakuasi"
+                                            Title="Kondisi evakuasi (Pilih Nilai)"
+                                            BackgroundColor="Transparent" TextColor="#0F172A">
+                                        <Picker.Items>
+                                            <x:String>Baik</x:String>
+                                            <x:String>Sedang</x:String>
+                                            <x:String>Kurang</x:String>
+                                            <x:String>Buruk</x:String>
+                                        </Picker.Items>
+                                    </Picker>
+                                </Frame>
+
+                                <Button Text="💾  SIMPAN DATA KECAMATAN"
+                                        BackgroundColor="#0F766E"
+                                        TextColor="White" FontAttributes="Bold"
+                                        FontSize="14" CornerRadius="10" HeightRequest="46"
+                                        Clicked="OnSaveAreaClicked"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </VerticalStackLayout>
+
+                    <!-- RIGHT COLUMN: Peta + List -->
+                    <VerticalStackLayout Grid.Column="1" Spacing="14">
+
+                        <!-- Peta Risiko Bali -->
+                        <Frame BackgroundColor="White" CornerRadius="14" Padding="16"
+                               HasShadow="False" BorderColor="#E2E8F0">
+                            <VerticalStackLayout Spacing="10">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="📍" FontSize="16" VerticalOptions="Center"/>
+                                    <Label Text="Peta Risiko Bali (Interaktif)" FontSize="15"
+                                           FontAttributes="Bold" TextColor="#0D2137"
+                                           VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+
+                                <!-- Simple Legend -->
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="8" RowSpacing="6"
+                                      RowDefinitions="Auto,Auto">
+                                    <HorizontalStackLayout Grid.Column="0" Grid.Row="0" Spacing="6">
+                                        <BoxView Color="#22C55E" WidthRequest="12" HeightRequest="12"
+                                                 CornerRadius="6" VerticalOptions="Center"/>
+                                        <Label Text="Aman" FontSize="11" TextColor="#334155" VerticalOptions="Center"/>
+                                    </HorizontalStackLayout>
+                                    <HorizontalStackLayout Grid.Column="1" Grid.Row="0" Spacing="6">
+                                        <BoxView Color="#FBBF24" WidthRequest="12" HeightRequest="12"
+                                                 CornerRadius="6" VerticalOptions="Center"/>
+                                        <Label Text="Waspada" FontSize="11" TextColor="#334155" VerticalOptions="Center"/>
+                                    </HorizontalStackLayout>
+                                    <HorizontalStackLayout Grid.Column="0" Grid.Row="1" Spacing="6">
+                                        <BoxView Color="#F97316" WidthRequest="12" HeightRequest="12"
+                                                 CornerRadius="6" VerticalOptions="Center"/>
+                                        <Label Text="Siaga" FontSize="11" TextColor="#334155" VerticalOptions="Center"/>
+                                    </HorizontalStackLayout>
+                                    <HorizontalStackLayout Grid.Column="1" Grid.Row="1" Spacing="6">
+                                        <BoxView Color="#EF4444" WidthRequest="12" HeightRequest="12"
+                                                 CornerRadius="6" VerticalOptions="Center"/>
+                                        <Label Text="Bahaya" FontSize="11" TextColor="#334155" VerticalOptions="Center"/>
+                                    </HorizontalStackLayout>
+                                </Grid>
+
+                                <!-- Interactive WebView Map -->
+                                <Frame BackgroundColor="#F8FAFC" CornerRadius="10" Padding="0"
+                                       HeightRequest="280" HasShadow="False" BorderColor="#CBD5E1" IsClippedToBounds="True">
+                                    <WebView x:Name="MapWebView" HeightRequest="280" HorizontalOptions="Fill" VerticalOptions="Fill"/>
+                                </Frame>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <!-- Daftar Kecamatan -->
+                        <Frame BackgroundColor="White" CornerRadius="14" Padding="16"
+                               HasShadow="False" BorderColor="#E2E8F0">
+                            <VerticalStackLayout Spacing="10">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="📋" FontSize="16" VerticalOptions="Center"/>
+                                    <Label Text="Daftar Kecamatan" FontSize="15"
+                                           FontAttributes="Bold" TextColor="#0D2137"
+                                           VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+
+                                <!-- Search -->
+                                <Frame BackgroundColor="#F1F5F9" CornerRadius="9" Padding="12,8"
+                                       HasShadow="False" BorderColor="#E2E8F0">
+                                    <Entry x:Name="EntrySearchList"
+                                           Placeholder="🔍  Cari kecamatan..."
+                                           TextChanged="OnSearchListTextChanged"
+                                           PlaceholderColor="#94A3B8" TextColor="#0F172A"
+                                           BackgroundColor="Transparent" FontSize="12"/>
+                                </Frame>
+
+                                <!-- Filter Pills -->
+                                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                                    <HorizontalStackLayout Spacing="6">
+                                        <Button x:Name="BtnFilterAll" Text="Semua"
+                                                Clicked="OnFilterClicked" CommandParameter="ALL"
+                                                BackgroundColor="#0D2137" TextColor="White"
+                                                HeightRequest="30" Padding="12,0"
+                                                FontSize="11" CornerRadius="15"/>
+                                        <Button x:Name="BtnFilterAman" Text="Aman"
+                                                Clicked="OnFilterClicked" CommandParameter="AMAN"
+                                                BackgroundColor="#DCFCE7" TextColor="#166534"
+                                                HeightRequest="30" Padding="12,0"
+                                                FontSize="11" CornerRadius="15"/>
+                                        <Button x:Name="BtnFilterWaspada" Text="Waspada"
+                                                Clicked="OnFilterClicked" CommandParameter="WASPADA"
+                                                BackgroundColor="#FEF3C7" TextColor="#D97706"
+                                                HeightRequest="30" Padding="12,0"
+                                                FontSize="11" CornerRadius="15"/>
+                                        <Button x:Name="BtnFilterSiaga" Text="Siaga"
+                                                Clicked="OnFilterClicked" CommandParameter="SIAGA"
+                                                BackgroundColor="#FFEDD5" TextColor="#EA580C"
+                                                HeightRequest="30" Padding="12,0"
+                                                FontSize="11" CornerRadius="15"/>
+                                        <Button x:Name="BtnFilterBahaya" Text="Bahaya"
+                                                Clicked="OnFilterClicked" CommandParameter="BAHAYA"
+                                                BackgroundColor="#FEE2E2" TextColor="#DC2626"
+                                                HeightRequest="30" Padding="12,0"
+                                                FontSize="11" CornerRadius="15"/>
+                                    </HorizontalStackLayout>
+                                </ScrollView>
+
+                                <!-- List -->
+                                <CollectionView x:Name="ColViewAreas" HeightRequest="280">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Frame BackgroundColor="#F8FAFC" CornerRadius="10"
+                                                   Padding="12,10" Margin="0,3"
+                                                   HasShadow="False" BorderColor="#E2E8F0">
+                                                <Grid ColumnDefinitions="*,Auto">
+                                                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                                        <HorizontalStackLayout Spacing="5">
+                                                            <Label Text="{Binding Nama}" FontSize="13"
+                                                                   FontAttributes="Bold" TextColor="#0D2137"/>
+                                                            <Label Text="•" TextColor="#CBD5E1" FontSize="12" VerticalOptions="Center"/>
+                                                            <Label Text="{Binding Kabupaten}" FontSize="11"
+                                                                   TextColor="#64748B" VerticalOptions="Center"/>
+                                                        </HorizontalStackLayout>
+                                                        <Label Text="{Binding FormattedDetails}"
+                                                               FontSize="10" TextColor="#94A3B8"/>
+                                                    </VerticalStackLayout>
+                                                    <VerticalStackLayout Grid.Column="1" Spacing="2"
+                                                                         HorizontalOptions="End" VerticalOptions="Center">
+                                                        <Frame CornerRadius="6" Padding="7,3"
+                                                               BackgroundColor="{Binding BadgeColor}"
+                                                               HasShadow="False" BorderColor="Transparent">
+                                                            <Label Text="{Binding RiskStatus}"
+                                                                   FontSize="10" FontAttributes="Bold"
+                                                                   TextColor="{Binding BadgeTextColor}"/>
+                                                        </Frame>
+                                                        <Label Text="{Binding RiskScore, StringFormat='Skor: {0:F1}'}"
+                                                               FontSize="10" FontAttributes="Bold"
+                                                               TextColor="#1565C0" HorizontalOptions="End"/>
+                                                    </VerticalStackLayout>
+                                                </Grid>
+                                            </Frame>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- ── Banner Mitigasi ── -->
+                <Frame BackgroundColor="#0D2137" CornerRadius="14" Padding="20,16"
+                       HasShadow="False" BorderColor="#1E3A5F">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Label Grid.Column="0" Text="📢" FontSize="24"
+                               VerticalOptions="Center" Margin="0,0,14,0"/>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="Pemberitahuan Mitigasi"
+                                   FontSize="14" FontAttributes="Bold" TextColor="White"/>
+                            <Label Text="Kecamatan pesisir Bali dengan ketinggian rendah seperti Nusa Penida, Tejakula, Kuta, dan Denpasar Selatan perlu diprioritaskan dalam monitoring mitigasi tsunami."
+                                   FontSize="12" TextColor="#94A3B8" LineBreakMode="WordWrap"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

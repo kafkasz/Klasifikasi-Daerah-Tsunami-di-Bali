@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KlasifikasiDaerahTsunami.MainPage"
+             Title="Login">
+
+    <Grid>
+        <!-- Background tsunami image -->
+        <Image Source="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&amp;fit=crop&amp;w=1920&amp;q=80"
+               Aspect="AspectFill"/>
+
+        <!-- Dark overlay -->
+        <BoxView Color="#041322" Opacity="0.78"/>
+
+        <!-- Right-side decorative vertical bar accent -->
+        <BoxView Color="#1565C0" Opacity="0.25" WidthRequest="6"
+                 HorizontalOptions="End" VerticalOptions="Fill"/>
+
+        <!-- Login Card -->
+        <Frame BackgroundColor="#0D2137"
+               CornerRadius="22"
+               Padding="40,35"
+               HasShadow="True"
+               WidthRequest="420"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               BorderColor="#1565C0">
+
+            <VerticalStackLayout Spacing="0">
+
+                <!-- Logo + Brand -->
+                <VerticalStackLayout Spacing="6" Margin="0,0,0,28">
+                    <Label Text="🌊"
+                           FontSize="50"
+                           HorizontalOptions="Center"/>
+                    <Label Text="TSUNAMI RISK SYSTEM"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center"
+                           CharacterSpacing="1.5"/>
+                    <Label Text="Portal Login Klasifikasi Daerah Rawan Tsunami"
+                           FontSize="12"
+                           TextColor="#94A3B8"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <!-- Username Field -->
+                <Frame BackgroundColor="#122338"
+                       CornerRadius="12"
+                       Padding="0"
+                       Margin="0,0,0,12"
+                       BorderColor="#1E3A5F"
+                       IsClippedToBounds="True">
+                    <Grid ColumnDefinitions="50,*" HeightRequest="52">
+                        <Frame BackgroundColor="#0D2137" BorderColor="Transparent"
+                               CornerRadius="0" Padding="0">
+                            <Label Text="👤" FontSize="18"
+                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Frame>
+                        <Entry Grid.Column="1"
+                               x:Name="EntryUsername"
+                               Placeholder="Username"
+                               PlaceholderColor="#4A6C8C"
+                               TextColor="White"
+                               BackgroundColor="Transparent"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                </Frame>
+
+                <!-- Password Field -->
+                <Frame BackgroundColor="#122338"
+                       CornerRadius="12"
+                       Padding="0"
+                       Margin="0,0,0,24"
+                       BorderColor="#1E3A5F"
+                       IsClippedToBounds="True">
+                    <Grid ColumnDefinitions="50,*" HeightRequest="52">
+                        <Frame BackgroundColor="#0D2137" BorderColor="Transparent"
+                               CornerRadius="0" Padding="0">
+                            <Label Text="🔒" FontSize="18"
+                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Frame>
+                        <Entry Grid.Column="1"
+                               x:Name="EntryPassword"
+                               Placeholder="Password"
+                               PlaceholderColor="#4A6C8C"
+                               IsPassword="True"
+                               TextColor="White"
+                               BackgroundColor="Transparent"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                </Frame>
+
+                <!-- Login Button -->
+                <Button Text="MASUK SISTEM"
+                        BackgroundColor="#1565C0"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        CornerRadius="12"
+                        HeightRequest="52"
+                        CharacterSpacing="1"
+                        Margin="0,0,0,16"
+                        Clicked="OnLoginClicked"/>
+
+                <!-- Divider -->
+                <BoxView Color="#1E3A5F" HeightRequest="1" Margin="0,0,0,16"/>
+
+                <!-- Register Link -->
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                    <Label Text="Belum punya akun?"
+                           TextColor="#94A3B8" FontSize="13" VerticalOptions="Center"/>
+                    <Button Text="Daftar"
+                            BackgroundColor="Transparent"
+                            TextColor="#60A5FA"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Padding="0"
+                            Clicked="OnGoToRegisterClicked"/>
+                </HorizontalStackLayout>
+
+                <!-- Security badge -->
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="6" Margin="0,14,0,0">
+                    <Label Text="🛡️" FontSize="12" VerticalOptions="Center"/>
+                    <Label Text="Sistem terenkripsi dan terverifikasi untuk keamanan"
+                           FontSize="10" TextColor="#4A6C8C"
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </Frame>
+    </Grid>
+</ContentPage>

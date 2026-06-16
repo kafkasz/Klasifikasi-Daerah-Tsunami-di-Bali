@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="KlasifikasiDaerahTsunami.FaceVerificationPage"
+             BackgroundColor="#EEF2F7"
+             Title="Verifikasi Identitas">
+
+    <ScrollView BackgroundColor="#EEF2F7" VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="32,40" Spacing="24" WidthRequest="720" HorizontalOptions="Center" VerticalOptions="Center">
+
+            <!-- Page Header -->
+            <VerticalStackLayout Spacing="6" HorizontalOptions="Center" Margin="0,0,0,10">
+                <Label Text="🔐  Verifikasi Identitas"
+                       FontSize="26" FontAttributes="Bold" TextColor="#0D2137" HorizontalOptions="Center"/>
+                <Label Text="Arahkan wajah ke kamera untuk verifikasi masuk sistem"
+                       FontSize="13" TextColor="#64748B" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <!-- Status Indicator -->
+            <Frame x:Name="FrameStatusIndicator"
+                   BackgroundColor="#DCFCE7" CornerRadius="12"
+                   Padding="16,12" HasShadow="False" BorderColor="#86EFAC">
+                <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Label Text="✅" FontSize="16" VerticalOptions="Center"/>
+                    <Label x:Name="LabelStatus"
+                           Text="Memindai Wajah Anda..."
+                           TextColor="#166534" FontSize="14"
+                           FontAttributes="Bold" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- Two-column layout: Camera left, info right -->
+            <Grid ColumnDefinitions="*,240" ColumnSpacing="20">
+
+                <!-- Camera area -->
+                <VerticalStackLayout Grid.Column="0" Spacing="14">
+                    <Frame HeightRequest="320"
+                           CornerRadius="16"
+                           Padding="0"
+                           BackgroundColor="#1E2D3D"
+                           BorderColor="#1E3A5F"
+                           IsClippedToBounds="True"
+                           HasShadow="False">
+                        <Grid>
+                            <toolkit:CameraView x:Name="Camera"
+                                                HorizontalOptions="Fill"
+                                                VerticalOptions="Fill"/>
+                            <Image x:Name="CameraPreview"
+                                   Aspect="AspectFill"
+                                   IsVisible="False"/>
+
+                            <!-- Scanning frame overlay -->
+                            <BoxView Color="Transparent"/>
+                        </Grid>
+                    </Frame>
+
+                    <!-- Camera action buttons -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button x:Name="BtnToggleCamera"
+                                Text="🔄  RESET KAMERA"
+                                BackgroundColor="#0F172A"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                FontSize="12"
+                                CornerRadius="10"
+                                HeightRequest="46"
+                                Clicked="OnResetCameraClicked"/>
+                        <Button Grid.Column="1"
+                                Text="🖼️  PILIH DARI GALERI"
+                                BackgroundColor="#1E3A5F"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                FontSize="12"
+                                CornerRadius="10"
+                                HeightRequest="46"
+                                Clicked="OnVerifyFromGalleryClicked"/>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <!-- Right info panel -->
+                <VerticalStackLayout Grid.Column="1" Spacing="14">
+
+                    <!-- Match score card -->
+                    <Frame BackgroundColor="White" CornerRadius="14"
+                           Padding="18" HasShadow="False" BorderColor="#E2E8F0">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Skor Kemiripan" TextColor="#64748B"
+                                   FontSize="12" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label x:Name="LabelMatchScore" Text="—" FontSize="28" FontAttributes="Bold"
+                                   TextColor="#1565C0" HorizontalOptions="Center"/>
+                            <Label x:Name="LabelMatchStatus" Text="Menunggu scan..." FontSize="11"
+                                   TextColor="#94A3B8" HorizontalTextAlignment="Center" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- Instruction card -->
+                    <Frame BackgroundColor="White" CornerRadius="14"
+                           Padding="18" HasShadow="False" BorderColor="#E2E8F0">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="📌 Petunjuk" TextColor="#0D2137"
+                                   FontSize="13" FontAttributes="Bold"/>
+                            <Label Text="• Wajah harus terlihat jelas" TextColor="#475569" FontSize="11"/>
+                            <Label Text="• Cahaya cukup dan stabil" TextColor="#475569" FontSize="11"/>
+                            <Label Text="• Hadap kamera langsung" TextColor="#475569" FontSize="11"/>
+                            <Label Text="• Auto scan setiap 1.5 detik" TextColor="#475569" FontSize="11"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Masuk Dashboard Button -->
+            <Button x:Name="BtnLanjut"
+                    Text="MASUK DASHBOARD  →"
+                    IsVisible="False"
+                    BackgroundColor="#1565C0"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    CornerRadius="12"
+                    HeightRequest="50"
+                    CharacterSpacing="0.5"
+                    Clicked="OnNextClicked"/>
+
+            <!-- Cancel link -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="4" Margin="0,10,0,0">
+                <Label Text="◀" TextColor="#EF4444" FontSize="12" VerticalOptions="Center"/>
+                <Button Text="Kembali ke Halaman Login"
+                        BackgroundColor="Transparent"
+                        TextColor="#EF4444"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        Padding="0"
+                        Clicked="OnCancelClicked"/>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

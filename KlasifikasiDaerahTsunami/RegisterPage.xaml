@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="KlasifikasiDaerahTsunami.RegisterPage"
+             BackgroundColor="#EEF2F7"
+             Title="Registrasi">
+
+    <Grid>
+        <!-- Left decorative panel -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0.42*"/>
+            <ColumnDefinition Width="0.58*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: Blue decorative panel with branding -->
+        <Grid BackgroundColor="#0D2137" Grid.Column="0">
+            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="20" Padding="40">
+                <Label Text="🌊" FontSize="64" HorizontalOptions="Center"/>
+                <Label Text="TSUNAMI RISK SYSTEM"
+                       FontSize="22" FontAttributes="Bold"
+                       TextColor="White" HorizontalTextAlignment="Center"
+                       CharacterSpacing="1"/>
+                <BoxView Color="#1565C0" HeightRequest="3" WidthRequest="80" HorizontalOptions="Center"/>
+                <Label Text="Sistem Klasifikasi Kerentanan Tsunami Berbasis AI"
+                       FontSize="13" TextColor="#94A3B8"
+                       HorizontalTextAlignment="Center"/>
+
+                <VerticalStackLayout Spacing="12" Margin="0,30,0,0">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="✅" FontSize="14" VerticalOptions="Center"/>
+                        <Label Text="Hybrid ANN + Fuzzy Logic" TextColor="#CBD5E1" FontSize="13" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="✅" FontSize="14" VerticalOptions="Center"/>
+                        <Label Text="Verifikasi Wajah (Face ID)" TextColor="#CBD5E1" FontSize="13" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="✅" FontSize="14" VerticalOptions="Center"/>
+                        <Label Text="Asisten AI Google Gemini" TextColor="#CBD5E1" FontSize="13" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="✅" FontSize="14" VerticalOptions="Center"/>
+                        <Label Text="Data Kecamatan Bali Lengkap" TextColor="#CBD5E1" FontSize="13" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Right: Registration form -->
+        <ScrollView Grid.Column="1" BackgroundColor="#EEF2F7">
+            <VerticalStackLayout Spacing="0" Padding="50,40" VerticalOptions="Center">
+
+                <!-- Header -->
+                <VerticalStackLayout Spacing="8" Margin="0,0,0,30">
+                    <Frame BackgroundColor="#1565C0" CornerRadius="40"
+                           Padding="0" WidthRequest="72" HeightRequest="72"
+                           HorizontalOptions="Start" HasShadow="False" BorderColor="Transparent">
+                        <Label Text="👤" FontSize="32"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Frame>
+                    <Label Text="Registrasi Operator Tsunami"
+                           FontSize="26" FontAttributes="Bold"
+                           TextColor="#0D2137"/>
+                    <Label Text="Daftarkan akun dan rekam wajah untuk akses dashboard"
+                           FontSize="13" TextColor="#64748B"/>
+                </VerticalStackLayout>
+
+                <!-- Username -->
+                <Label Text="Username" FontSize="13" FontAttributes="Bold"
+                       TextColor="#334155" Margin="0,0,0,6"/>
+                <Frame BackgroundColor="White" CornerRadius="10" Padding="14,12"
+                       BorderColor="#CBD5E1" Margin="0,0,0,14" HasShadow="False">
+                    <Entry x:Name="EntryUsername"
+                           Placeholder="Buat Username"
+                           PlaceholderColor="#94A3B8"
+                           TextColor="#0F172A"
+                           BackgroundColor="Transparent"/>
+                </Frame>
+
+                <!-- Password -->
+                <Label Text="Password" FontSize="13" FontAttributes="Bold"
+                       TextColor="#334155" Margin="0,0,0,6"/>
+                <Frame BackgroundColor="White" CornerRadius="10" Padding="14,12"
+                       BorderColor="#CBD5E1" Margin="0,0,0,14" HasShadow="False">
+                    <Entry x:Name="EntryPassword"
+                           Placeholder="Buat Password"
+                           IsPassword="True"
+                           PlaceholderColor="#94A3B8"
+                           TextColor="#0F172A"
+                           BackgroundColor="Transparent"/>
+                </Frame>
+
+                <!-- Role Picker -->
+                <Label Text="Hak Akses" FontSize="13" FontAttributes="Bold"
+                       TextColor="#334155" Margin="0,0,0,6"/>
+                <Frame BackgroundColor="White" CornerRadius="10" Padding="14,8"
+                       BorderColor="#CBD5E1" Margin="0,0,0,20" HasShadow="False">
+                    <Picker x:Name="PickerRole"
+                            Title="-- Pilih Hak Akses --"
+                            BackgroundColor="Transparent"
+                            TextColor="#0F172A">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Petugas</x:String>
+                                <x:String>Masyarakat</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                </Frame>
+
+                <!-- Camera section label -->
+                <Label Text="Ambil Foto Wajah untuk Database:"
+                       FontSize="13" FontAttributes="Bold"
+                       TextColor="#334155" Margin="0,0,0,6"/>
+                <Label x:Name="LabelStatus"
+                       Text="Wajah berhasil terdeteksi! Siap didaftarkan"
+                       FontSize="12" FontAttributes="Italic"
+                       TextColor="#10B981" Margin="0,0,0,10"/>
+
+                <!-- Camera Preview -->
+                <Frame HeightRequest="230"
+                       CornerRadius="14"
+                       Padding="0"
+                       BackgroundColor="#CBD5E1"
+                       BorderColor="#94A3B8"
+                       IsClippedToBounds="True"
+                       Margin="0,0,0,14"
+                       HasShadow="False">
+                    <Grid>
+                        <toolkit:CameraView x:Name="Camera"
+                                            HorizontalOptions="Fill"
+                                            VerticalOptions="Fill"/>
+                        <Image x:Name="CameraPreview"
+                               Aspect="AspectFill"
+                               IsVisible="False"/>
+                    </Grid>
+                </Frame>
+
+                <!-- Camera action buttons -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,0,0,12">
+                    <Button x:Name="BtnToggleCamera"
+                            Text="🔄  RESET KAMERA"
+                            BackgroundColor="#F59E0B"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            CornerRadius="10"
+                            HeightRequest="46"
+                            Clicked="OnResetCameraClicked"/>
+                    <Button Grid.Column="1"
+                            Text="🖼️  PILIH DARI GALERI"
+                            BackgroundColor="#1976D2"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            CornerRadius="10"
+                            HeightRequest="46"
+                            Clicked="OnPickFaceClicked"/>
+                </Grid>
+
+                <!-- Register Button -->
+                <Button Text="💾  SIMPAN DAN DAFTARKAN"
+                        BackgroundColor="#0F766E"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="15"
+                        CornerRadius="12"
+                        HeightRequest="52"
+                        Margin="0,6,0,14"
+                        Clicked="OnRegisterClicked"/>
+
+                <!-- Back link -->
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                    <Label Text="Sudah punya akun?" TextColor="#64748B" FontSize="13"
+                           VerticalOptions="Center"/>
+                    <Button Text="Kembali ke Login"
+                            BackgroundColor="Transparent"
+                            TextColor="#1565C0"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Padding="0"
+                            Clicked="OnBackToLoginClicked"/>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

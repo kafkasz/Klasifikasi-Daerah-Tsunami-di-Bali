@@ -1,0 +1,75 @@
+## ================================================
+## .gitignore untuk Proyek .NET MAUI
+## KlasifikasiDaerahTsunami
+## ================================================
+
+# -------- Build Output --------
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+
+# -------- Visual Studio --------
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.vcxproj.filters
+.vscode/
+*.VC.db
+*.VC.opendb
+
+# -------- NuGet --------
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+nuget.config
+
+# -------- .NET --------
+project.lock.json
+project.fragment.lock.json
+artifacts/
+**/Properties/launchSettings.json
+
+# -------- MAUI / Xamarin --------
+*.apk
+*.aab
+*.ipa
+*.dSYM/
+*.dSYM.zip
+*.app/
+*.appxbundle/
+*.msixbundle/
+*.msix
+
+# -------- Android --------
+**/android/assets/
+**/platforms/android/.gradle/
+**/platforms/android/app/build/
+
+# -------- iOS --------
+**/platforms/ios/build/
+**/platforms/ios/DerivedData/
+
+# -------- OS Files --------
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# -------- Sensitive / Data Files --------
+# Jangan upload data pengguna dan foto wajah lokal
+DataSimulasiTsunami/
+*.xlsx
+*.jpg
+*.png
+
+# -------- Error Log --------
+hs_err_pid*.log
+crash_*.log
+
+# -------- Rider --------
+.idea/
+*.sln.iml

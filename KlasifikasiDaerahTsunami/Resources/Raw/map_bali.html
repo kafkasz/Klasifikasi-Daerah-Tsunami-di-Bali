@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Risiko Tsunami Bali</title>
+    
+    <!-- Leaflet.js CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            background-color: #EEF2F7;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        #map {
+            height: 100%;
+            width: 100%;
+        }
+        /* Styling Leaflet Popups */
+        .leaflet-popup-content-wrapper {
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 12px;
+            padding: 4px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+        .leaflet-popup-tip {
+            background: #ffffff;
+        }
+        .popup-container {
+            font-size: 13px;
+            line-height: 1.5;
+            min-width: 180px;
+        }
+        .popup-title {
+            font-weight: bold;
+            font-size: 14px;
+            color: #0d2137;
+            margin-bottom: 2px;
+        }
+        .popup-subtitle {
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            font-size: 10px;
+            font-weight: bold;
+            border-radius: 6px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .badge-aman {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        .badge-waspada {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        .badge-siaga {
+            background-color: #ffedd5;
+            color: #c2410c;
+        }
+        .badge-bahaya {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+        .param-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2px;
+            font-size: 11px;
+            border-bottom: 1px dashed #f1f5f9;
+            padding-bottom: 2px;
+        }
+        .param-label {
+            color: #64748b;
+        }
+        .param-value {
+            font-weight: 600;
+            color: #334155;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="map"></div>
+
+    <!-- Leaflet.js script -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script>
+        // Dictionary Koordinat Kecamatan Bali
+        var coordinatesDict = {
+            // Badung
+            "Kuta": [-8.7224, 115.1825],
+            "Kuta Selatan": [-8.8105, 115.1668],
+            "Kuta Utara": [-8.6477, 115.1485],
+            "Mengwi": [-8.5413, 115.1702],
+            "Abiansemal": [-8.5398, 115.2104],
+            "Petang": [-8.3846, 115.2223],
+            "Kerobokan Kelod": [-8.6653, 115.1652],
+            "Kerobokan": [-8.6750, 115.1750],
+            "Kerobokan Kaja": [-8.6550, 115.1700],
+            
+            // Bangli
+            "Bangli": [-8.4522, 115.3551],
+            "Susut": [-8.4870, 115.3400],
+            "Tembuku": [-8.4420, 115.3850],
+            "Kintamani": [-8.2435, 115.3340],
+            
+            // Buleleng
+            "Buleleng": [-8.1120, 115.0884],
+            "Sukasada": [-8.1821, 115.1023],
+            "Sawan": [-8.1250, 115.1500],
+            "Kubutambahan": [-8.0820, 115.1750],
+            "Tejakula": [-8.1384, 115.3452],
+            "Gerokgak": [-8.1884, 114.7821],
+            "Seririt": [-8.2030, 114.9350],
+            "Banjar": [-8.1920, 115.0120],
+            "Busungbiu": [-8.2580, 114.9750],
+            "Banjar Tengah": [-8.1950, 115.0150],
+            
+            // Gianyar
+            "Gianyar": [-8.5414, 115.3262],
+            "Sukawati": [-8.5991, 115.2811],
+            "Blahbatuh": [-8.5720, 115.3050],
+            "Ubud": [-8.5069, 115.2625],
+            "Tegallalang": [-8.4320, 115.2820],
+            "Tampaksiring": [-8.4350, 115.3050],
+            "Payangan": [-8.3850, 115.2520],
+            
+            // Jembrana
+            "Negara": [-8.3582, 114.6247],
+            "Jembrana": [-8.3620, 114.6520],
+            "Mendoyo": [-8.3750, 114.7720],
+            "Pekutatan": [-8.4120, 114.8820],
+            "Melaya": [-8.2580, 114.4920],
+            
+            // Karangasem
+            "Amlapura": [-8.4520, 115.6120],
+            "Karangasem": [-8.4410, 115.6080],
+            "Manggis": [-8.4950, 115.5180],
+            "Sidemen": [-8.4820, 115.4420],
+            "Selat": [-8.4420, 115.4220],
+            "Rendang": [-8.3820, 115.4350],
+            "Bebandem": [-8.4450, 115.5580],
+            "Abang": [-8.3880, 115.6120],
+            "Kubu": [-8.2680, 115.5620],
+            
+            // Klungkung
+            "Klungkung": [-8.5352, 115.4025],
+            "Banjarangkan": [-8.5380, 115.3780],
+            "Dawan": [-8.5320, 115.4420],
+            "Nusa Penida": [-8.7278, 115.5444],
+            
+            // Tabanan
+            "Tabanan": [-8.5411, 115.1252],
+            "Kediri": [-8.5670, 115.1380],
+            "Marga": [-8.5020, 115.1650],
+            "Penebel": [-8.4120, 115.1480],
+            "Pupuan": [-8.3480, 115.0080],
+            "Selemadeg": [-8.4880, 115.0250],
+            "Selemadeg Barat": [-8.4680, 114.9750],
+            "Selemadeg Timur": [-8.5120, 115.0750],
+            "Kerambitan": [-8.5480, 115.0920],
+            "Baturiti": [-8.3220, 115.1850],
+            
+            // Denpasar
+            "Denpasar Selatan": [-8.6922, 115.2285],
+            "Denpasar Barat": [-8.6653, 115.1952],
+            "Denpasar Timur": [-8.6472, 115.2392],
+            "Denpasar Utara": [-8.6253, 115.2152]
+        };
+
+        // Center koordinat kabupaten default
+        var kabupatenCoords = {
+            "badung": [-8.5833, 115.1833],
+            "bangli": [-8.2500, 115.3500],
+            "buleleng": [-8.2000, 115.0000],
+            "gianyar": [-8.5000, 115.3000],
+            "jembrana": [-8.3000, 114.6500],
+            "karangasem": [-8.4000, 115.5000],
+            "klungkung": [-8.6000, 115.4500],
+            "tabanan": [-8.4500, 115.0800],
+            "denpasar": [-8.6500, 115.2200]
+        };
+
+        // Inisialisasi Peta
+        var map = L.map('map', {
+            zoomControl: true,
+            maxZoom: 18,
+            minZoom: 8
+        }).setView([-8.4095, 115.1889], 9);
+
+        // Tambah Ubin Peta OpenStreetMap (Standard)
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        var markersGroup = L.layerGroup().addTo(map);
+
+        // Helper untuk mencocokkan koordinat dengan fallback acak dalam kabupaten
+        function getCoordinates(namaKec, namaKab) {
+            var nameClean = namaKec.trim();
+            if (coordinatesDict[nameClean]) {
+                return coordinatesDict[nameClean];
+            }
+            
+            // Fallback ke kabupaten
+            var kabClean = namaKab.trim().toLowerCase();
+            var baseCoords = kabupatenCoords[kabClean] || [-8.4095, 115.1889];
+            
+            // Beri offset acak agar tidak tumpang tindih
+            var randomLatOffset = (Math.random() - 0.5) * 0.08;
+            var randomLngOffset = (Math.random() - 0.5) * 0.08;
+            return [baseCoords[0] + randomLatOffset, baseCoords[1] + randomLngOffset];
+        }
+
+        // Fungsi utama untuk me-render penanda/marker
+        function renderMarkers(data) {
+            markersGroup.clearLayers();
+            
+            if (!data || data.length === 0) return;
+            
+            data.forEach(function(item) {
+                var coords = getCoordinates(item.Nama, item.Kabupaten);
+                
+                // Set warna berdasarkan tingkat risiko
+                var color = '#22C55E'; // AMAN (Green)
+                var badgeClass = 'badge-aman';
+                if (item.RiskStatus === 'WASPADA') {
+                    color = '#FBBF24';
+                    badgeClass = 'badge-waspada';
+                } else if (item.RiskStatus === 'SIAGA') {
+                    color = '#F97316';
+                    badgeClass = 'badge-siaga';
+                } else if (item.RiskStatus === 'BAHAYA') {
+                    color = '#EF4444';
+                    badgeClass = 'badge-bahaya';
+                }
+                
+                // Gambar marker lingkaran
+                var circle = L.circleMarker(coords, {
+                    radius: 9,
+                    fillColor: color,
+                    color: '#ffffff',
+                    weight: 2,
+                    opacity: 1,
+                    fillOpacity: 0.8
+                });
+                
+                // Bikin HTML popup yang premium
+                var popupHtml = `
+                    <div class="popup-container">
+                        <div class="popup-title">${item.Nama}</div>
+                        <div class="popup-subtitle">${item.Kabupaten}</div>
+                        <div class="badge ${badgeClass}">${item.RiskStatus}</div>
+                        
+                        <div class="param-row">
+                            <span class="param-label">Skor Kerentanan</span>
+                            <span class="param-value" style="color: #1565C0">${item.RiskScore.toFixed(1)} / 10.0</span>
+                        </div>
+                        <div class="param-row">
+                            <span class="param-label">Jarak Pantai</span>
+                            <span class="param-value">${item.JarakPantai.toFixed(1)} km</span>
+                        </div>
+                        <div class="param-row">
+                            <span class="param-label">Ketinggian</span>
+                            <span class="param-value">${item.Ketinggian.toFixed(0)} mdpl</span>
+                        </div>
+                        <div class="param-row">
+                            <span class="param-label">Kepadatan</span>
+                            <span class="param-value">${item.Kepadatan.toFixed(0)} jiwa/km²</span>
+                        </div>
+                        <div class="param-row">
+                            <span class="param-label">Evakuasi</span>
+                            <span class="param-value">${item.Evakuasi}</span>
+                        </div>
+                    </div>
+                `;
+                
+                circle.bindPopup(popupHtml);
+                markersGroup.addLayer(circle);
+            });
+        }
+
+        // Data Injeksi dari C# (Placeholder)
+        var initialData = /*[MARKER_DATA_PLACEHOLDER]*/ [] /*[/MARKER_DATA_PLACEHOLDER]*/;
+        if (initialData && initialData.length > 0) {
+            renderMarkers(initialData);
+        }
+
+        // Expose fungsi ke level window agar bisa dipanggil secara dinamis (optional)
+        window.updateMarkers = function(jsonData) {
+            renderMarkers(jsonData);
+        };
+    </script>
+</body>
+</html>
